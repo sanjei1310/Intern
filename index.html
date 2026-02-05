@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Document metadata -->
+    <meta charset="UTF-8"> <!-- Character encoding -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive design meta tag -->
+    <title>Assignment Dashboard</title> <!-- Page title -->
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Dashboard cards displaying status counts -->
+    <div class="status-cards">
+        <!-- Card for Yet To Submit assignments -->
+        <div class="card">
+            <div class="icon"><i class="fas fa-file-alt"></i></div> <!-- Icon -->
+            <div class="count" id="count-pending">4</div> <!-- Count (to be dynamically updated) -->
+            <div class="label">Yet To Submit</div> <!-- Label -->
+        </div>
+
+        <!-- Card for Submitted assignments -->
+        <div class="card">
+            <div class="icon"><i class="fas fa-file-alt"></i></div>
+            <div class="count" id="count-submitted">0</div>
+            <div class="label">Submitted</div>
+        </div>
+
+        <!-- Card for Sentback assignments -->
+        <div class="card">
+            <div class="icon"><i class="fas fa-file-alt"></i></div>
+            <div class="count" id="count-sentback">0</div>
+            <div class="label">Sentback</div>
+        </div>
+
+        <!-- Card for Completed assignments -->
+        <div class="card">
+            <div class="icon"><i class="fas fa-file-alt"></i></div>
+            <div class="count" id="count-completed">0</div>
+            <div class="label">Completed</div>
+        </div>
+    </div>
+
+    <!-- Section displaying the list of assignments -->
+    <div class="assignment-section">
+        <h2>My Assignment Lists</h2> <!-- Section heading -->
+
+        <!-- Assignment table -->
+        <table id="assignmentTable">
+            <thead>
+                <tr>
+                    <th>#</th> <!-- Serial number -->
+                    <th>Program</th> <!-- Program name -->
+                    <th>Batch</th> <!-- Batch number -->
+                    <th>Stage Name</th> <!-- Stage of the assignment -->
+                    <th>Topic</th> <!-- Assignment topic -->
+                    <th>Due On</th> <!-- Due date -->
+                    <th>Time Left</th> <!-- Time remaining -->
+                    <th>Status</th> <!-- Assignment status -->
+                    <th>Action</th> <!-- Action button (e.g., submit) -->
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Assignment rows will be dynamically populated using JavaScript -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Success toast notification for user actions -->
+    <div id="successToast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i> <!-- Success icon -->
+            <span id="toastMessage"></span> <!-- Dynamic message content -->
+        </div>
+    </div>
+
+    <!-- External JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
