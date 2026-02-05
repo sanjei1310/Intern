@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Analysis Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-container">
+            <div class="game-logo">
+                <h1 class="logo-text">Risk <span class="highlight">Master</span></h1>
+                <div class="logo-subtitle">Strategic Risk Analysis Game</div>
+            </div>
+            <div class="welcome-content">
+                <p class="welcome-description">Master the art of risk analysis through an engaging, interactive gaming experience. Navigate through 4 challenging levels and become a certified Risk Master!</p>
+                <button class="btn btn--primary btn--lg start-game-btn">Start Your Journey</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Player Profile Screen -->
+    <div id="profile-screen" class="screen">
+        <div class="profile-container">
+            <h2>Create Your Profile</h2>
+            <div class="profile-form">
+                <div class="form-group">
+                    <label class="form-label">Player Name</label>
+                    <input type="text" class="form-control" id="player-name" placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Choose Your Avatar</label>
+                    <div class="avatar-selection">
+                        <div class="avatar-option" data-avatar="🎯">🎯</div>
+                        <div class="avatar-option" data-avatar="🚀">🚀</div>
+                        <div class="avatar-option" data-avatar="💎">💎</div>
+                        <div class="avatar-option" data-avatar="🏆">🏆</div>
+                    </div>
+                </div>
+                <button class="btn btn--primary btn--lg" id="create-profile-btn">Create Profile</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Dashboard -->
+    <div id="game-dashboard" class="screen">
+        <div class="dashboard-header">
+            <div class="player-info">
+                <div class="player-avatar" id="player-avatar">🎯</div>
+                <div class="player-details">
+                    <div class="player-name" id="player-name-display">Player</div>
+                    <div class="player-score">Score: <span id="total-score">0</span></div>
+                </div>
+            </div>
+            <div class="level-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overall-progress"></div>
+                </div>
+                <div class="progress-text">Overall Progress</div>
+            </div>
+        </div>
+
+        <div class="levels-grid">
+            <div class="level-card" data-level="1">
+                <div class="level-icon">🔍</div>
+                <h3>Risk Identification</h3>
+                <p>Discover and categorize business risks</p>
+                <div class="level-status" id="level-1-status">🔒</div>
+                <div class="level-score">Score: <span id="level-1-score">0</span></div>
+            </div>
+            <div class="level-card" data-level="2">
+                <div class="level-icon">📊</div>
+                <h3>Risk Assessment</h3>
+                <p>Evaluate impact and probability</p>
+                <div class="level-status" id="level-2-status">🔒</div>
+                <div class="level-score">Score: <span id="level-2-score">0</span></div>
+            </div>
+            <div class="level-card" data-level="3">
+                <div class="level-icon">🛡️</div>
+                <h3>Risk Mitigation</h3>
+                <p>Build effective strategies</p>
+                <div class="level-status" id="level-3-status">🔒</div>
+                <div class="level-score">Score: <span id="level-3-score">0</span></div>
+            </div>
+            <div class="level-card" data-level="4">
+                <div class="level-icon">📈</div>
+                <h3>Risk Monitoring</h3>
+                <p>Track and optimize performance</p>
+                <div class="level-status" id="level-4-status">🔒</div>
+                <div class="level-score">Score: <span id="level-4-score">0</span></div>
+            </div>
+        </div>
+
+        <div class="achievements-section">
+            <h3>Achievements</h3>
+            <div class="achievements-grid" id="achievements-grid">
+                <!-- Achievements will be populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 1: Risk Identification Game -->
+    <div id="level-1-screen" class="screen level-screen">
+        <div class="level-header">
+            <button class="btn btn--outline back-btn">← Back</button>
+            <h2>Risk Identification Challenge</h2>
+            <div class="level-score-display">Score: <span id="level-1-current-score">0</span></div>
+        </div>
+        
+        <div class="game-container">
+            <div class="risk-categories">
+                <div class="category-zone" data-category="financial">
+                    <div class="category-header">
+                        <span class="category-icon">💰</span>
+                        <span class="category-name">Financial</span>
+                    </div>
+                    <div class="drop-zone" id="financial-zone"></div>
+                </div>
+                <div class="category-zone" data-category="operational">
+                    <div class="category-header">
+                        <span class="category-icon">⚙️</span>
+                        <span class="category-name">Operational</span>
+                    </div>
+                    <div class="drop-zone" id="operational-zone"></div>
+                </div>
+                <div class="category-zone" data-category="strategic">
+                    <div class="category-header">
+                        <span class="category-icon">🎯</span>
+                        <span class="category-name">Strategic</span>
+                    </div>
+                    <div class="drop-zone" id="strategic-zone"></div>
+                </div>
+                <div class="category-zone" data-category="compliance">
+                    <div class="category-header">
+                        <span class="category-icon">📋</span>
+                        <span class="category-name">Compliance</span>
+                    </div>
+                    <div class="drop-zone" id="compliance-zone"></div>
+                </div>
+            </div>
+            
+            <div class="risk-cards-container">
+                <h3>Drag risks to their correct categories</h3>
+                <div class="risk-cards" id="risk-cards">
+                    <!-- Risk cards will be populated dynamically -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="level-footer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="level-1-progress"></div>
+            </div>
+            <button class="btn btn--primary complete-level-btn" id="complete-level-1">Complete Level</button>
+        </div>
+    </div>
+
+    <!-- Level 2: Risk Assessment Challenge -->
+    <div id="level-2-screen" class="screen level-screen">
+        <div class="level-header">
+            <button class="btn btn--outline back-btn">← Back</button>
+            <h2>Risk Assessment Matrix</h2>
+            <div class="level-score-display">Score: <span id="level-2-current-score">0</span></div>
+        </div>
+        
+        <div class="assessment-container">
+            <div class="matrix-container">
+                <div class="matrix-labels">
+                    <div class="impact-label">Impact</div>
+                    <div class="probability-label">Probability</div>
+                </div>
+                <div class="risk-matrix" id="risk-matrix">
+                    <!-- Matrix grid will be populated dynamically -->
+                </div>
+            </div>
+            
+            <div class="assessment-risks">
+                <h3>Position risks on the matrix</h3>
+                <div class="assessment-cards" id="assessment-cards">
+                    <!-- Assessment cards will be populated dynamically -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="level-footer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="level-2-progress"></div>
+            </div>
+            <button class="btn btn--primary complete-level-btn" id="complete-level-2">Complete Level</button>
+        </div>
+    </div>
+
+    <!-- Level 3: Risk Mitigation Strategy Builder -->
+    <div id="level-3-screen" class="screen level-screen">
+        <div class="level-header">
+            <button class="btn btn--outline back-btn">← Back</button>
+            <h2>Risk Mitigation Strategy</h2>
+            <div class="level-score-display">Score: <span id="level-3-current-score">0</span></div>
+        </div>
+        
+        <div class="mitigation-container">
+            <div class="budget-panel">
+                <h3>Resource Allocation</h3>
+                <div class="budget-info">
+                    <div class="budget-item">
+                        <span>Total Budget:</span>
+                        <span class="budget-value">$1000</span>
+                    </div>
+                    <div class="budget-item">
+                        <span>Remaining:</span>
+                        <span class="budget-value" id="remaining-budget">$1000</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="strategies-panel">
+                <h3>Mitigation Strategies</h3>
+                <div class="strategies-grid" id="strategies-grid">
+                    <!-- Strategies will be populated dynamically -->
+                </div>
+            </div>
+            
+            <div class="effectiveness-panel">
+                <h3>Overall Effectiveness</h3>
+                <div class="effectiveness-meter">
+                    <div class="meter-fill" id="effectiveness-fill"></div>
+                    <div class="meter-text" id="effectiveness-text">0%</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="level-footer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="level-3-progress"></div>
+            </div>
+            <button class="btn btn--primary complete-level-btn" id="complete-level-3">Complete Level</button>
+        </div>
+    </div>
+
+    <!-- Level 4: Risk Monitoring Dashboard -->
+    <div id="level-4-screen" class="screen level-screen">
+        <div class="level-header">
+            <button class="btn btn--outline back-btn">← Back</button>
+            <h2>Risk Monitoring Dashboard</h2>
+            <div class="level-score-display">Score: <span id="level-4-current-score">0</span></div>
+        </div>
+        
+        <div class="monitoring-container">
+            <div class="kpi-grid" id="kpi-grid">
+                <!-- KPI cards will be populated dynamically -->
+            </div>
+            
+            <div class="alerts-panel">
+                <h3>Risk Alerts</h3>
+                <div class="alerts-list" id="alerts-list">
+                    <!-- Alerts will be populated dynamically -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="level-footer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="level-4-progress"></div>
+            </div>
+            <button class="btn btn--primary complete-level-btn" id="complete-level-4">Complete Level</button>
+        </div>
+    </div>
+
+    <!-- Final Results Screen -->
+    <div id="results-screen" class="screen">
+        <div class="results-container">
+            <div class="results-header">
+                <h2>Congratulations!</h2>
+                <div class="final-score">
+                    <div class="score-label">Final Score</div>
+                    <div class="score-value" id="final-score">0</div>
+                </div>
+            </div>
+            
+            <div class="results-breakdown">
+                <div class="level-results">
+                    <div class="result-item">
+                        <span>Risk Identification:</span>
+                        <span id="result-level-1">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Risk Assessment:</span>
+                        <span id="result-level-2">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Risk Mitigation:</span>
+                        <span id="result-level-3">0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Risk Monitoring:</span>
+                        <span id="result-level-4">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="certification">
+                <div class="certificate-badge">🏆</div>
+                <div class="certificate-text">Risk Analysis Master</div>
+                <div class="certificate-subtitle">Certified Professional</div>
+            </div>
+            
+            <div class="results-actions">
+                <button class="btn btn--primary btn--lg" id="play-again-btn">Play Again</button>
+                <button class="btn btn--outline btn--lg" id="share-results-btn">Share Results</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notification-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
